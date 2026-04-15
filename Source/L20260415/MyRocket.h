@@ -9,6 +9,7 @@
 class UBoxComponent;
 class UStaticMeshComponent;
 class UProjectileMovementComponent;
+class UParticleSystemComponent;
 
 UCLASS()
 class L20260415_API AMyRocket : public AActor
@@ -38,4 +39,8 @@ public:
 
 	UFUNCTION()
 	void ProcessActorBeginOverlap(AActor* OverlappedActor, AActor* OtherActor);
+
+	UPROPERTY(EditAnywhere, Category = "Effects")
+	TObjectPtr<UParticleSystem> ExplosionEffect;
+
 };

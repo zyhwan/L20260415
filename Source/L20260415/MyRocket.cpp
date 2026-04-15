@@ -5,6 +5,8 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Particles/ParticleSystem.h"
 
 // Sets default values
 AMyRocket::AMyRocket()
@@ -34,6 +36,14 @@ AMyRocket::AMyRocket()
 	Movement->MaxSpeed = 2000.f;
 	Movement->ProjectileGravityScale = 0.f;
 
+	static ConstructorHelpers::FObjectFinder<UParticleSystem> P_Explosion
+	(TEXT("/Script/Engine.ParticleSystem'/Game/Assets/Particles/P_Explosion.P_Explosion'"));
+
+	if (P_Explosion.Succeeded())
+	{
+		ExplosionEffect = P_Explosion.Object;
+	}
+
 }
 
 // Called when the game starts or when spawned
@@ -57,6 +67,12 @@ void AMyRocket::Tick(float DeltaTime)
 void AMyRocket::ProcessActorBeginOverlap(AActor* OverlappedActor, AActor* OtherActor)
 {
 	UE_LOG(LogTemp, Warning, TEXT("Destroy!!"));
+
+	if (ExplosionEffect)
+	{
+		UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), ExplosionEffect, GetActorLocation());
+	}
+	
 	Destroy();
 }
 
